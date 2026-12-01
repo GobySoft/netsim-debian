@@ -8,7 +8,9 @@ Build-Depends: debhelper (>= 9.0~),
                libgoby3-moos-dev,
                libgoby3-gui-dev,
                goby3-clang-tool [amd64],
-               libjack-jackd2-dev
+               libjack-jackd2-dev,
+               libdccl5-dev,
+               libboost-serialization-dev
 Standards-Version: 3.9.6
 Section: libs
 Homepage: https://github.com/GobySoft/netsim
@@ -21,7 +23,9 @@ Depends: libnetsim (= ${binary:Version}),
          libgoby3-dev,
          libgoby3-moos-dev,
          libgoby3-gui-dev,
-         libjack-jackd2-dev
+         libjack-jackd2-dev,
+         libdccl5-dev,
+         libboost-serialization-dev
 Recommends: acousticstoolbox,
             goby3-interfaces,
             jackd2
