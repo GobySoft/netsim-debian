@@ -30,5 +30,10 @@ export CXX := $(DEB_HOST_GNU_TYPE)-g++
 %:
 	dh $@ --parallel --buildsystem=cmake
 
+# the library package must be named after the SONAME, which follows netsim's MAJOR.MINOR
+NETSIM_SOVERSION := $(shell sed -n 's/^set(PROJECT_VERSION_\(MAJOR\|MINOR\) *"\([0-9]*\)")/\2/p' CMakeLists.txt | paste -sd.)
+
 override_dh_auto_configure:
+	@test -f debian/libnetsim$(NETSIM_SOVERSION).install || \
+	  { echo "SONAME is now libnetsim_*.so.$(NETSIM_SOVERSION): rename the libnetsim package to libnetsim$(NETSIM_SOVERSION) in debian/control and debian/libnetsim*.install" >&2; exit 1; }
 	dh_auto_configure -- $(DEB_CMAKE_EXTRA_FLAGS)
