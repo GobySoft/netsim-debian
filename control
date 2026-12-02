@@ -19,7 +19,7 @@ Package: libnetsim-dev
 Section: libdevel
 Architecture: any
 Multi-Arch: same
-Depends: libnetsim (= ${binary:Version}),
+Depends: libnetsim1.4 (= ${binary:Version}),
          libgoby3-dev,
          libgoby3-moos-dev,
          libgoby3-gui-dev,
@@ -32,7 +32,10 @@ Recommends: acousticstoolbox,
 Description: Developers' package for the NETSIM Project
  NETSIM provides binaries and libraries for underwater acoustic network simulation.
 
-Package: libnetsim
+# Named after the libraries' SONAME (libnetsim_*.so.MAJOR.MINOR, Debian Policy 8.1), so that
+# packages built against one ABI keep their library when the next minor release is installed.
+# Rename it here and in libnetsim*.install whenever the minor version changes (debian/rules checks).
+Package: libnetsim1.4
 Section: libs
 Architecture: any
 Multi-Arch: same
@@ -41,7 +44,7 @@ Description: Libraries for the NETSIM Project
  NETSIM provides binaries and libraries for underwater acoustic network simulation.
 
 Package: netsim-apps
-Depends: libnetsim (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Depends: libnetsim1.4 (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Section: science
 Architecture: any
 Description: Applications for the NETSIM Project
